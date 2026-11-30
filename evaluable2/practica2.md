@@ -28,7 +28,7 @@
 
 Crear una aplicación web colaborativa que permita a los miembros de un hogar gestionar las **compras domésticas**, utilizando herramientas de programación web en servidor, un sistema gestor de bases de datos y la adaptación de un gestor de contenidos (CMS).
 
-La aplicación debe ofrecer una experiencia de usuario fluida, con una interfaz amigable que permita a los usuarios organizar la lista de la compra de manera efectiva, colaborar en tiempo real, registrar **tickets de compra** para analizar la evolución de precios por producto y establecimiento, y controlar la economía del hogar mediante el **cálculo del gasto mensual**.
+La aplicación debe ofrecer una experiencia de usuario fluida, con una interfaz amigable que permita a los usuarios organizar la lista de la compra de manera efectiva, colaborar en tiempo real, importar **tickets de compra** para analizar la evolución de precios por producto y establecimiento, y controlar la economía del hogar mediante el **cálculo del gasto mensual**.
 
 ## Resultados de Aprendizaje Evaluados (2.ª Evaluación)
 
@@ -84,7 +84,7 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 ### 3. Módulo de Tickets de Compra y Análisis de Precios `[RA5, RA6]`
 
-* **Registro de Tickets:** Formulario para dar de alta un ticket de compra completo (fecha, lugar de compra/supermercado, importe total y desglose de productos adquiridos con su precio unitario). Posibilidad de adjuntar imagen o PDF del ticket.
+* **Registro de Tickets:** Formulario poder importar un ticket de compra completo (fecha, lugar de compra/supermercado, importe total y desglose de productos adquiridos con su precio unitario).
 
 * **Comparador y Análisis de Precios:** Panel analítico con filtros y gráficos que permita comparar el precio de un mismo producto a lo largo del tiempo y según el **lugar de compra** (ej. Supermercado A vs. Supermercado B), detectando dónde resulta más económico adquirir cada artículo.
 
@@ -92,7 +92,7 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 * **Resumen Económico:** Vista que calcula automáticamente el **gasto mensual** del hogar a partir de los tickets y compras registradas.
 
-* **Desglose y Filtros:** Permite filtrar por mes y año, mostrando el gasto total, el gasto desglosado por categorías (alimentación, hogar, etc.), por supermercado y por miembro de la unidad familiar.
+* **Desglose y Filtros:** Permite filtrar por mes y año, mostrando el gasto total, el gasto desglosado por categorías (alimentación, hogar, etc.), por supermercado.
 
 ### 5. Panel de Usuario (Perfil) `[RA5, RA6]`
 
@@ -211,6 +211,8 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 * **Gestores de Contenidos:** WordPress.
 
 * **Herramientas de Edición de Código:** Visual Studio Code.
+  
+* **Inteligencia artificial generativa:** Gemini, Chatgpt, etc.
 
 ## Entrega y Criterios de Evaluación
 
