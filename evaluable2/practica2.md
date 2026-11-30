@@ -84,7 +84,7 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 ### 3. Módulo de Tickets de Compra y Análisis de Precios `[RA5, RA6]`
 
-* **Registro de Tickets:** Formulario poder importar un ticket de compra completo (fecha, lugar de compra/supermercado, importe total y desglose de productos adquiridos con su precio unitario).
+* **Importación de Tickets:** Permite importar un ticket desde un documento de texto `.md` o `.css`, cumplimentado con la plantilla del proyecto. El documento incluirá fecha, establecimiento, importe total y líneas de productos con cantidad y precio unitario. Antes de guardar, la aplicación mostrará los datos importados para que el usuario pueda revisarlos y corregirlos.
 
 * **Comparador y Análisis de Precios:** Panel analítico con filtros y gráficos que permita comparar el precio de un mismo producto a lo largo del tiempo y según el **lugar de compra** (ej. Supermercado A vs. Supermercado B), detectando dónde resulta más económico adquirir cada artículo.
 
@@ -150,13 +150,13 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 4. **Configuración del Entorno:**
 
-   * Configurar el intérprete de PHP, la gestión de subida de archivos (para los tickets) y el gestor de bases de datos.
+   * Configurar el intérprete de PHP, la importación y validación de documentos `.md` y `.css` para los tickets, y el gestor de bases de datos.
 
 ### Fase 3: Desarrollo de la Aplicación `[RA5, RA6]`
 
 5. **Programación de Documentos Web `[RA5]`:**
 
-   * Crear formularios HTML/PHP para la gestión de la lista de la compra y el registro detallado de tickets.
+   * Crear formularios HTML/PHP para la gestión de la lista de la compra y la importación de tickets desde documentos `.md` y `.css`.
 
    * Implementar el sistema de registro, autenticación de usuarios y gestión de sesiones (`$_SESSION`) y cookies.
 
@@ -174,7 +174,7 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
    * Implementar roles (administrador del hogar y miembros colaboradores) restringiendo acciones según el usuario autenticado.
 
-   * Asegurar la información mediante cifrado de contraseñas (`password_hash`), consultas preparadas contra inyección SQL, escape de salida frente a XSS y validación de datos/archivos subidos.
+   * Asegurar la información mediante cifrado de contraseñas (`password_hash`), consultas preparadas contra inyección SQL, escape de salida frente a XSS y validación del formato y contenido de los documentos importados.
 
 8. ***(EXTRA / Opcional)*** **Integración de Aplicaciones Heterogéneas:**
 
@@ -192,7 +192,7 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 10. **Pruebas y Verificación `[RA5, RA6, RA7]`:**
 
-    * Realizar pruebas funcionales (alta de tickets, precisión en el cálculo de gastos mensuales, comparativas de precios e integración en WordPress) y de rendimiento.
+    * Realizar pruebas funcionales (importación de tickets `.md` y `.css`, precisión en el cálculo de gastos mensuales, comparativas de precios e integración en WordPress) y de rendimiento.
 
     * Verificar que todos los mecanismos de seguridad y control de acceso funcionen correctamente.
 
@@ -224,16 +224,37 @@ De acuerdo con la Guía Didáctica del módulo (curso 2026-2027), esta práctica
 
 ### Criterios de Evaluación
 
-La práctica será evaluada en base a la documentación, la funcionalidad de la aplicación, la implementación de características de seguridad, la adaptación del CMS y la calidad del código, vinculándose directamente a **RA5**, **RA6** y **RA7**:
+La evaluación se realiza por separado para cada resultado de aprendizaje, con una nota de **0 a 10**. En cada criterio, el docente seleccionará una puntuación dentro del intervalo del nivel alcanzado:
 
-* **Comprensión de cada parte de la práctica** (realizar lo que se pide, incluyendo tickets, gasto mensual e integración en CMS): ** 2 puntos** `[RA5, RA6, RA7]`.
+| Nivel | Puntuación | Descripción general |
+| ----- | ----- | ----- |
+| **No contemplado** | **0** | No se presenta el aspecto evaluado o no funciona. |
+| **Inicial** | **1–4** | Se aborda de forma incompleta, con errores importantes o sin cubrir los requisitos básicos. |
+| **En desarrollo** | **5–7** | Cumple los requisitos principales, aunque presenta carencias o errores menores. |
+| **Excelente** | **8–10** | Cumple los requisitos de forma completa, correcta, segura y bien integrada. |
 
-* **Funcionamiento correcto de la aplicación** y sus diferentes partes (lógica PHP, consultas SQL y visualización en WordPress): ** 2  puntos** `[RA5, RA6, RA7]`.
+#### Rúbrica RA5 — Documentos web con lenguajes de guiones de servidor
 
-* **Aplicación de buenas prácticas** de seguridad (sesiones, contraseñas, inyección SQL) y organización del código: ** 2 puntos** `[RA5, RA6]`.
+| Criterio | No contemplado (0) | Inicial (1–4) | En desarrollo (5–7) | Excelente (8–10) |
+| ----- | ----- | ----- | ----- | ----- |
+| Formularios y páginas web dinámicas | No hay páginas o formularios funcionales. | Hay páginas estáticas o formularios incompletos que no procesan correctamente los datos. | Los formularios y páginas dinámicas principales funcionan, con algún error o validación incompleta. | Los formularios y páginas son completos, coherentes y muestran respuestas claras ante los distintos resultados. |
+| Lógica de servidor y gestión de usuarios | No existe lógica de servidor operativa. | La lógica es parcial; autenticación, sesiones o cálculos presentan fallos importantes. | La lógica principal, la autenticación y los cálculos funcionan, con carencias menores. | La lógica está bien organizada; autenticación, sesiones, permisos y cálculos funcionan correctamente y se gestionan los errores. |
+| Calidad, validación y pruebas | No se valida la entrada ni se aportan pruebas. | Validación y pruebas escasas; quedan errores que impiden el uso normal. | Se validan los datos principales y se prueban los flujos habituales. | Validación adecuada, errores controlados y pruebas que demuestran el funcionamiento de los flujos principales. |
 
-* **Documentación clara y detallada** del proceso (modelado BD, arquitectura y adaptaciones realizadas): **2 puntos** `[RA5, RA6, RA7]`.
+#### Rúbrica RA6 — Documentos web con acceso a bases de datos
 
-* **Vídeo explicativo** del funcionamiento, código y adaptación del CMS: **2 puntos** `[RA5, RA6, RA7]`.
+| Criterio | No contemplado (0) | Inicial (1–4) | En desarrollo (5–7) | Excelente (8–10) |
+| ----- | ----- | ----- | ----- | ----- |
+| Modelo y conexión con la base de datos | No existe conexión o modelo de datos utilizable. | El modelo o la conexión son incompletos y dificultan las operaciones básicas. | El modelo representa las entidades principales y la conexión permite las operaciones habituales. | El modelo es coherente y la conexión es fiable; las relaciones y restricciones necesarias están correctamente definidas. |
+| Operaciones y consultas | No se realizan operaciones de base de datos funcionales. | CRUD o consultas incompletos, con errores en tickets, compras o informes. | CRUD y consultas principales funcionan; los informes de gastos o precios tienen carencias menores. | CRUD completo y consultas agregadas correctas para tickets, gastos mensuales y comparación de precios. |
+| Importación, integridad y seguridad de datos | No se importan tickets ni se protege el acceso a datos. | La importación `.md`/`.css` es incompleta, o los datos importados no se validan adecuadamente. | Se importan y revisan los campos principales de ambos formatos; hay validación y protección básica de las consultas. | Ambos formatos se importan correctamente, se validan y revisan antes de guardar; las consultas y el acceso a datos están protegidos. |
 
-* **Funcionalidad Extra (Google Calendar):** Se valorará positivamente como mejora adicional sobre la nota práctica (sin superar el máximo de 10 puntos).
+#### Rúbrica RA7 — Adaptación de gestores de contenidos
+
+| Criterio | No contemplado (0) | Inicial (1–4) | En desarrollo (5–7) | Excelente (8–10) |
+| ----- | ----- | ----- | ----- | ----- |
+| Integración de la aplicación en el CMS | No se integra la aplicación en el gestor de contenidos. | La integración es parcial o la navegación entre el CMS y la aplicación falla. | La aplicación se integra y se puede utilizar desde el CMS, con pequeños problemas de navegación o presentación. | La integración es completa y coherente con la estructura y navegación del CMS. |
+| Adaptación de apariencia y funcionalidades | No se modifica la apariencia ni la funcionalidad del CMS. | Se realizan cambios mínimos o que no se adaptan a las necesidades de la aplicación. | Se personalizan estilos y funcionalidades principales, aunque con inconsistencias. | La apariencia es coherente y adaptable; las plantillas, estilos o funcionalidades personalizadas están bien implementados. |
+| Verificación y presentación | No se verifica la adaptación. | La adaptación presenta problemas visibles en el uso o en distintos tamaños de pantalla. | Se comprueba el funcionamiento y la presentación, con detalles menores por corregir. | La adaptación se verifica en los flujos principales y ofrece una presentación consistente y *responsive*. |
+
+**Cálculo de la nota por RA:** para cada RA, se suman las puntuaciones obtenidas en sus criterios y se divide el resultado entre el número de criterios de esa rúbrica. Se puede asignar cualquier nota del intervalo del nivel correspondiente, incluidos decimales. Así se obtiene una nota independiente de **0 a 10 para RA5, RA6 y RA7**. La funcionalidad extra de Google Calendar podrá mejorar la valoración, pero no elevará ninguna nota por encima de 10 ni sustituirá los criterios obligatorios.
