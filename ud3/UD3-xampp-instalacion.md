@@ -70,3 +70,93 @@ Para controlar todos los servicios incluidos en la pila XAMPP (Apache, MySQL y P
 Una vez arrancados los servicios de XAMPP, puedes administrar tus bases de datos MySQL/MariaDB de forma visual accediendo desde tu navegador web a la siguiente dirección:
 
 * **URL de phpMyAdmin:** `http://localhost/phpmyadmin`
+
+
+# 5. Como puedo hacer para poder acceder a la carpeta /opt/lampp/htdocs desde el usuario y crear una página
+
+He generado el archivo `permisos_htdocs.md` detallando las dos formas de asignar permisos a tu usuario en Ubuntu para trabajar en `/opt/lampp/htdocs` y los pasos para crear y visualizar tu primera página web de prueba.
+
+## Acceso a `/opt/lampp/htdocs` y creación de páginas desde el usuario
+
+Por defecto, al instalar XAMPP con privilegios de administrador (`sudo`), la carpeta `/opt/lampp/htdocs` pertenece al usuario `root`, lo que impide que tu usuario normal pueda crear, editar o eliminar archivos directamente desde el explorador de archivos o un editor de código.
+
+A continuación se explica cómo configurar los permisos de forma segura y crear tu primera página web.
+
+---
+
+### 1. Configurar permisos de acceso para tu usuario
+
+Existen dos métodos habituales para trabajar cómodamente. El **Método A** es el más recomendado en entornos de desarrollo local, mientras que el **Método B** sigue la estructura de grupos web estándar (como se muestra en los apuntes para WordPress).
+
+#### Método A: Cambiar el propietario de `htdocs` a tu usuario (Recomendado para desarrollo local)
+
+Si eres el único usuario que va a programar en el equipo, la forma más sencilla es asignarte la propiedad de la carpeta `htdocs`:
+
+1. Abre una terminal y ejecuta el siguiente comando (la variable `$USER` tomará automáticamente el nombre de tu usuario actual):
+   ```bash
+   sudo chown -R $USER:$USER /opt/lampp/htdocs
+   ```
+
+2. Asegúrate de que los permisos de lectura y escritura estén activos:
+   ```bash
+   sudo chmod -R 755 /opt/lampp/htdocs
+   ```
+
+#### Método B: Usar el grupo `www-data` o `daemon` (Entorno multiusuario / CMS)
+
+Si prefieres mantener el propietario del servidor web (por ejemplo, para evitar problemas de subida de archivos en CMS como WordPress):
+
+1. Añade tu usuario al grupo del servidor web (`www-data` o `daemon`, dependiendo de la configuración de Apache en XAMPP):
+   ```bash
+   sudo usermod -a -G www-data $USER
+   ```
+
+2. Cambia el propietario y los permisos de la carpeta para que el grupo tenga control total:
+   ```bash
+   sudo chown -R www-data:www-data /opt/lampp/htdocs
+   sudo chmod -R 775 /opt/lampp/htdocs
+   ```
+
+> **Nota importante:** Si utilizas este segundo método, debes **cerrar la sesión de Ubuntu y volver a iniciarla** (o reiniciar) para que los cambios de grupo surtan efecto.
+
+---
+
+### 2. Crear una nueva página web
+
+Una vez configurados los permisos, ya puedes trabajar sin usar `sudo`.
+
+#### Paso 1: Crear la carpeta del proyecto
+Crea un directorio para tu sitio web dentro de `htdocs` (por ejemplo, `mi_pagina`):
+
+```bash
+mkdir /opt/lampp/htdocs/mi_pagina
+```
+
+#### Paso 2: Crear el archivo principal (`index.html` o `index.php`)
+Crea un archivo de prueba dentro de esa carpeta. Puedes hacerlo desde la terminal o abriendo la carpeta con tu editor favorito (como VS Code).
+
+Por ejemplo, creando un archivo `index.php` desde la terminal:
+
+```bash
+cat << 'EOF' > /opt/lampp/htdocs/mi_pagina/index.php
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi primera página en XAMPP</title>
+</head>
+<body>
+    <h1>¡Hola mundo desde Ubuntu 24.04!</h1>
+    <p>Fecha y hora del servidor: <?php echo date('d/m/Y H:i:s'); ?></p>
+</body>
+</html>
+EOF
+```
+
+#### Paso 3: Visualizar la página en el navegador
+1. Asegúrate de que XAMPP está encendido:
+   ```bash
+   sudo /opt/lampp/lampp start
+   ```
+2. Abre tu navegador web y accede a la ruta correspondiente a la carpeta que acabas de crear:
+   * **URL:** `http://localhost/mi_pagina`
