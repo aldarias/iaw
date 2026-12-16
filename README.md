@@ -2,7 +2,7 @@
 
 ASIR2. IWS. Implantación de aplicaciones web.
 
-Autor: Paco Aldarias
+Autor: Paco Aldarias Raya
 
 Fecha Inicio: Sept-2026
 
